@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>مكتبتي — من نحن</title>
+  <link rel="stylesheet" href="style.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;900&family=Amiri:wght@400;700&display=swap" rel="stylesheet"/>
+</head>
+<body>
+
+  <header class="header">
+    <div class="header-inner">
+      <div class="logo">📚 مكتبتي</div>
+      <nav class="nav">
+        <a href="index.html" class="nav-link">الرئيسية</a>
+        <a href="books.html" class="nav-link">الكتب</a>
+        <a href="about.html" class="nav-link active">من نحن</a>
+      </nav>
+      <button class="cart-btn" onclick="openCart()">
+        🛒 السلة
+        <span class="cart-badge" id="cart-count">0</span>
+      </button>
+    </div>
+  </header>
+
+  <div class="page-hero">
+    <h1 class="page-title">من <span class="gold">نحن</span></h1>
+    <p class="page-desc">قصتنا وهدفنا</p>
+  </div>
+
+  <section class="section about-section">
+
+    <div class="about-card">
+      <div class="about-icon">🎯</div>
+      <h3>هدفنا</h3>
+      <p>نؤمن أن المعرفة حق للجميع. لذلك قررنا أن نجعل كل كتاب بـ ٥ ريال فقط — سعر لا يساوي كوب قهوة لكنه يغير حياتك.</p>
+    </div>
+
+    <div class="about-card">
+      <div class="about-icon">📖</div>
+      <h3>مكتبتنا</h3>
+      <p>أكثر من ٢٠٠٠ كتاب رقمي في مجالات متنوعة — روايات عربية وعالمية، كتب علمية، تطوير ذات، أعمال، وأكثر.</p>
+    </div>
+
+    <div class="about-card">
+      <div class="about-icon">⚡</div>
+      <h3>تحميل فوري</h3>
+      <p>بعد إتمام الشراء مباشرة، تحصل على رابط التحميل فوراً. لا انتظار، لا تعقيد.</p>
+    </div>
+
+    <div class="about-card">
+      <div class="about-icon">🔒</div>
+      <h3>دفع آمن</h3>
+      <p>ندعم مدى، STC Pay، وجميع البطاقات البنكية. جميع المعاملات مشفرة وآمنة ١٠٠٪.</p>
+    </div>
+
+  </section>
+
+  <footer class="footer">
+    <div class="footer-logo">📚 مكتبتي</div>
+    <p>جميع الحقوق محفوظة © ٢٠٢٥ — صُنع بـ ❤️</p>
+  </footer>
+
+  <div class="toast" id="toast">✅ تمت الإضافة للسلة!</div>
+  <script src="app.js"></script>
+</body>
+</html>

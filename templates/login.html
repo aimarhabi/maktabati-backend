@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>مكتبتي — تسجيل الدخول</title>
+  <link rel="stylesheet" href="style.css"/>
+  <link rel="stylesheet" href="auth.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;900&family=Amiri:wght@400;700&display=swap" rel="stylesheet"/>
+</head>
+<body>
+
+  <!-- ===== الهيدر ===== -->
+  <header class="header">
+    <div class="header-inner">
+      <a href="index.html" class="logo">📚 مكتبتي</a>
+      <nav class="nav">
+        <a href="index.html" class="nav-link">الرئيسية</a>
+        <a href="books.html" class="nav-link">الكتب</a>
+        <a href="about.html" class="nav-link">من نحن</a>
+      </nav>
+      <a href="login.html" class="btn-gold" style="font-size:.85rem; padding:.45rem 1.1rem;">دخول / تسجيل</a>
+    </div>
+  </header>
+
+  <!-- ===== الصفحة الرئيسية ===== -->
+  <div class="auth-page">
+
+    <!-- الجانب الأيسر — ديكور -->
+    <div class="auth-deco">
+      <div class="deco-content">
+        <div class="deco-logo">📚</div>
+        <h2>مكتبتك الرقمية</h2>
+        <p>آلاف الكتب في انتظارك<br/>كل كتاب بـ ٥ ريال فقط</p>
+        <div class="deco-features">
+          <div class="deco-feat">✅ تحميل فوري بعد الشراء</div>
+          <div class="deco-feat">✅ دفع آمن بمدى و STC Pay</div>
+          <div class="deco-feat">✅ أكثر من ٢٠٠٠ كتاب</div>
+          <div class="deco-feat">✅ سعر ثابت ٥ ريال</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- الجانب الأيمن — النموذج -->
+    <div class="auth-form-side">
+
+      <!-- تبديل بين تسجيل الدخول والتسجيل -->
+      <div class="auth-tabs">
+        <button class="auth-tab active" onclick="showTab('login')">تسجيل الدخول</button>
+        <button class="auth-tab" onclick="showTab('register')">حساب جديد</button>
+      </div>
+
+      <!-- ===== نموذج تسجيل الدخول ===== -->
+      <div id="login-form" class="auth-box">
+        <h1 class="auth-title">أهلاً بعودتك 👋</h1>
+        <p class="auth-sub">سجّل دخولك للمتابعة</p>
+
+        <div class="form-group">
+          <label class="form-label">البريد الإلكتروني</label>
+          <input
+            class="form-input"
+            type="email"
+            id="login-email"
+            placeholder="example@email.com"
+          />
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">
+            كلمة المرور
+            <a href="#" class="form-link">نسيت كلمة المرور؟</a>
+          </label>
+          <div class="input-wrapper">
+            <input
+              class="form-input"
+              type="password"
+              id="login-password"
+              placeholder="••••••••"
+            />
+            <button class="eye-btn" onclick="togglePassword('login-password', this)">👁️</button>
+          </div>
+        </div>
+
+        <div class="form-check">
+          <input type="checkbox" id="remember" />
+          <label for="remember">تذكرني</label>
+        </div>
+
+        <button class="btn-submit" onclick="handleLogin()">
+          تسجيل الدخول
+        </button>
+
+        <div class="auth-divider"><span>أو</span></div>
+
+        <button class="btn-social" onclick="handleGoogle()">
+          <span>🌐</span> الدخول بحساب جوجل
+        </button>
+
+      </div>
+
+      <!-- ===== نموذج التسجيل ===== -->
+      <div id="register-form" class="auth-box" style="display:none">
+        <h1 class="auth-title">أنشئ حسابك 🚀</h1>
+        <p class="auth-sub">انضم لآلاف القراء</p>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label">الاسم الأول</label>
+            <input class="form-input" type="text" id="reg-fname" placeholder="محمد"/>
+          </div>
+          <div class="form-group">
+            <label class="form-label">الاسم الأخير</label>
+            <input class="form-input" type="text" id="reg-lname" placeholder="الأحمد"/>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">البريد الإلكتروني</label>
+          <input class="form-input" type="email" id="reg-email" placeholder="example@email.com"/>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">كلمة المرور</label>
+          <div class="input-wrapper">
+            <input class="form-input" type="password" id="reg-password" placeholder="٨ أحرف على الأقل" oninput="checkStrength(this.value)"/>
+            <button class="eye-btn" onclick="togglePassword('reg-password', this)">👁️</button>
+          </div>
+          <!-- مقياس قوة كلمة المرور -->
+          <div class="strength-bar">
+            <div class="strength-fill" id="strength-fill"></div>
+          </div>
+          <div class="strength-label" id="strength-label"></div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">تأكيد كلمة المرور</label>
+          <input class="form-input" type="password" id="reg-confirm" placeholder="••••••••"/>
+        </div>
+
+        <div class="form-check">
+          <input type="checkbox" id="terms"/>
+          <label for="terms">أوافق على <a href="#" class="form-link">الشروط والأحكام</a></label>
+        </div>
+
+        <button class="btn-submit" onclick="handleRegister()">
+          إنشاء الحساب
+        </button>
+
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ===== إشعار ===== -->
+  <div class="toast" id="toast"></div>
+
+  <script src="app.js"></script>
+  <script src="auth.js"></script>
+</body>
+</html>

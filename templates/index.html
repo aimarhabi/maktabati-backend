@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>مكتبتي — كتب بـ ٥ ريال</title>
+  <link rel="stylesheet" href="style.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;900&family=Amiri:wght@400;700&display=swap" rel="stylesheet"/>
+</head>
+<body>
+
+  <!-- ===== الهيدر ===== -->
+  <header class="header">
+    <div class="header-inner">
+      <div class="logo">📚 مكتبتي</div>
+      <nav class="nav">
+        <a href="index.html" class="nav-link active">الرئيسية</a>
+        <a href="books.html" class="nav-link">الكتب</a>
+        <a href="about.html" class="nav-link">من نحن</a>
+      </nav>
+      <button class="cart-btn" onclick="openCart()">
+        🛒 السلة
+        <span class="cart-badge" id="cart-count">0</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ===== الهيرو ===== -->
+  <section class="hero">
+    <div class="hero-glow"></div>
+    <div class="hero-content">
+      <div class="hero-tag">✦ أفضل الكتب · أقل سعر ✦</div>
+      <h1 class="hero-title">
+        مكتبتك الرقمية<br/>
+        <span class="gold">بخمسة ريالات</span> فقط
+      </h1>
+      <p class="hero-desc">
+        آلاف الكتب في متناول يدك — روايات، علم، تطوير ذات، وأكثر.<br/>
+        كل كتاب بـ ٥ ريال فقط، تحميل فوري بعد الشراء.
+      </p>
+      <div class="hero-btns">
+        <a href="books.html" class="btn-gold">تصفح الكتب</a>
+        <a href="about.html" class="btn-outline">تعرف علينا</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== الإحصائيات ===== -->
+  <div class="stats-bar">
+    <div class="stat">
+      <span class="stat-num">+٢٠٠٠</span>
+      <span class="stat-label">كتاب متاح</span>
+    </div>
+    <div class="stat-divider"></div>
+    <div class="stat">
+      <span class="stat-num">٥ ر.س</span>
+      <span class="stat-label">سعر ثابت</span>
+    </div>
+    <div class="stat-divider"></div>
+    <div class="stat">
+      <span class="stat-num">+٥٠٠٠</span>
+      <span class="stat-label">قارئ سعيد</span>
+    </div>
+    <div class="stat-divider"></div>
+    <div class="stat">
+      <span class="stat-num">فوري</span>
+      <span class="stat-label">تحميل بعد الشراء</span>
+    </div>
+  </div>
+
+  <!-- ===== أحدث الكتب ===== -->
+  <section class="section">
+    <div class="section-header">
+      <h2 class="section-title">أحدث <span class="gold">الكتب</span></h2>
+      <a href="books.html" class="see-all">عرض الكل ←</a>
+    </div>
+    <div class="books-grid" id="home-grid"></div>
+  </section>
+
+  <!-- ===== بانر العرض ===== -->
+  <div class="promo">
+    <div class="promo-text">
+      <h2>🎁 اشتر ٣ كتب واحصل على الرابع مجاناً</h2>
+      <p>عرض محدود — جميع الكتب بـ ٥ ريال فقط</p>
+    </div>
+    <a href="books.html" class="btn-gold">اشتر الآن</a>
+  </div>
+
+  <!-- ===== الفوتر ===== -->
+  <footer class="footer">
+    <div class="footer-logo">📚 مكتبتي</div>
+    <p>جميع الحقوق محفوظة © ٢٠٢٥ — صُنع بـ ❤️</p>
+  </footer>
+
+  <!-- ===== إشعار السلة ===== -->
+  <div class="toast" id="toast">✅ تمت الإضافة للسلة!</div>
+
+  <script src="app.js"></script>
+  <script>
+    // عرض ٤ كتب فقط في الصفحة الرئيسية
+    renderBooks('home-grid', 4);
+  </script>
+</body>
+</html>

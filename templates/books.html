@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>مكتبتي — جميع الكتب</title>
+  <link rel="stylesheet" href="style.css"/>
+  <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;900&family=Amiri:wght@400;700&display=swap" rel="stylesheet"/>
+</head>
+<body>
+
+  <!-- ===== الهيدر ===== -->
+  <header class="header">
+    <div class="header-inner">
+      <div class="logo">📚 مكتبتي</div>
+      <nav class="nav">
+        <a href="index.html" class="nav-link">الرئيسية</a>
+        <a href="books.html" class="nav-link active">الكتب</a>
+        <a href="about.html" class="nav-link">من نحن</a>
+      </nav>
+      <button class="cart-btn" onclick="openCart()">
+        🛒 السلة
+        <span class="cart-badge" id="cart-count">0</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- ===== عنوان الصفحة ===== -->
+  <div class="page-hero">
+    <h1 class="page-title">جميع <span class="gold">الكتب</span></h1>
+    <p class="page-desc">اختر من مئات الكتب — كل كتاب بـ ٥ ريال فقط</p>
+  </div>
+
+  <!-- ===== فلتر التصنيفات ===== -->
+  <div class="filter-bar">
+    <button class="filter-btn active" onclick="filterBooks('الكل', this)">الكل</button>
+    <button class="filter-btn" onclick="filterBooks('رواية', this)">روايات</button>
+    <button class="filter-btn" onclick="filterBooks('تطوير ذات', this)">تطوير ذات</button>
+    <button class="filter-btn" onclick="filterBooks('أعمال', this)">أعمال</button>
+    <button class="filter-btn" onclick="filterBooks('علوم', this)">علوم</button>
+    <button class="filter-btn" onclick="filterBooks('فانتازيا', this)">فانتازيا</button>
+  </div>
+
+  <!-- ===== شبكة الكتب ===== -->
+  <section class="section">
+    <div class="books-grid" id="all-books-grid"></div>
+  </section>
+
+  <!-- ===== الفوتر ===== -->
+  <footer class="footer">
+    <div class="footer-logo">📚 مكتبتي</div>
+    <p>جميع الحقوق محفوظة © ٢٠٢٥ — صُنع بـ ❤️</p>
+  </footer>
+
+  <div class="toast" id="toast">✅ تمت الإضافة للسلة!</div>
+
+  <script src="app.js"></script>
+  <script>
+    renderBooks('all-books-grid');
+
+    function filterBooks(cat, btn) {
+      // تغيير الزر النشط
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      // فلترة الكتب
+      const filtered = cat === 'الكل' ? null : cat;
+      renderBooks('all-books-grid', null, filtered);
+    }
+  </script>
+</body>
+</html>
